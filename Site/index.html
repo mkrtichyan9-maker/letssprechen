@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Sprechen — Marketing Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #0047FF;
+      --blue-dark: #0033CC;
+      --blue-light: #e8eeff;
+      --orange: #FF5C00;
+      --orange-light: #fff0e8;
+      --white: #FFFFFF;
+      --dark: #0A0A1A;
+      --gray: #6B7280;
+      --gray-light: #F4F5F7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 5%;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,71,255,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: #fff !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--blue-dark) !important; color: #fff !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5% 5rem;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--blue); top: -100px; right: -100px; }
+    .blob-2 { width: 400px; height: 400px; background: var(--orange); bottom: -80px; left: 10%; }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,92,0,0.15);
+      border: 1px solid rgba(255,92,0,0.4);
+      color: var(--orange);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .highlight { color: var(--blue); }
+    .hero-title .accent { color: var(--orange); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--blue);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.07); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .stat-num span { color: var(--orange); }
+    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 0.15rem; }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 6rem 5%; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--dark);
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-top: 1rem;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 1rem auto 0; }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--gray-light); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 1.25rem;
+      padding: 2.25rem;
+      border: 1px solid transparent;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      border-color: rgba(0,71,255,0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,71,255,0.08);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .icon-blue { background: var(--blue-light); }
+    .icon-orange { background: var(--orange-light); }
+    .icon-dark { background: rgba(10,10,26,0.06); }
+
+    .service-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .service-list li {
+      font-size: 0.875rem;
+      color: var(--gray);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .service-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-size: 0.8rem;
+    }
+
+    /* ─── CASES ─── */
+    #cases { background: var(--white); }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .case-card {
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      background: var(--white);
+    }
+    .case-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    .case-cover {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-cover-sintra   { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+    .case-cover-jamaica  { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+    .case-cover-viamina  { background: linear-gradient(135deg, #f8e8ff 0%, #e8d5f5 100%); }
+    .case-cover-cornelia { background: linear-gradient(135deg, #1c1c1c 0%, #3a3a3a 100%); }
+    .case-cover-darbo    { background: linear-gradient(135deg, #3d2b1f 0%, #6b4226 100%); }
+    .case-cover-willow   { background: linear-gradient(135deg, #1a3a1a 0%, #2d5a2d 100%); }
+    .case-cover-turist   { background: linear-gradient(135deg, #0a0a2e 0%, #1a1a5e 100%); }
+    .case-cover-gp       { background: linear-gradient(135deg, #001f3f 0%, #003366 100%); }
+    .case-cover-gutarka  { background: linear-gradient(135deg, #2d1a3a 0%, #5a1a6b 100%); }
+
+    .case-tag {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+    }
+    .tag-blue { background: var(--blue); color: #fff; }
+    .tag-orange { background: var(--orange); color: #fff; }
+    .tag-purple { background: #7c3aed; color: #fff; }
+    .tag-gold { background: #d4a017; color: #fff; }
+
+    .case-body { padding: 1.5rem; }
+
+    .case-year {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+
+    .case-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .case-desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+    .pill-o {
+      background: var(--orange-light);
+      color: var(--orange);
+    }
+
+    /* ─── ABOUT / TEAM ─── */
+    #team { background: var(--dark); }
+    #team .section-title { color: var(--white); }
+    #team .section-sub { color: rgba(255,255,255,0.5); }
+    #team .section-tag { color: var(--orange); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .team-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(0,71,255,0.35);
+      transform: translateY(-4px);
+    }
+
+    .team-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.25rem;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    .avatar-blue { background: var(--blue); }
+    .avatar-orange { background: var(--orange); }
+    .avatar-purple { background: #7c3aed; }
+
+    .team-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .team-role {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+    .team-bio {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .team-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .skill-pill {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.6);
+    }
+
+    .team-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .team-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .team-link:hover { color: var(--blue); }
+
+    /* ─── WHY US ─── */
+    #why { background: var(--blue-light); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      text-align: center;
+    }
+    .why-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .why-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .why-text { font-size: 0.84rem; color: var(--gray); line-height: 1.6; }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--dark);
+      text-align: center;
+    }
+    #contact .section-title { color: var(--white); }
+    #contact .section-sub { color: rgba(255,255,255,0.5); margin: 1rem auto 2.5rem; }
+
+    .contact-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.75rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 2rem;
+      padding: 3rem 4rem;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .contact-email {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-email:hover { color: var(--blue); }
+
+    .contact-divider {
+      width: 40px; height: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .contact-socials {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-btn:hover {
+      border-color: var(--blue);
+      color: #fff;
+      background: var(--blue);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #05050f;
+      padding: 2rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .contact-card { padding: 2rem 1.5rem; }
+    }
+
+    /* ─── SCROLL ANIMATION ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Let's <span>Sprechen</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Marketing Agency · Graz, Austria</div>
+    <h1 class="hero-title">
+      We make brands<br/>
+      <span class="highlight">speak louder</span> and<br/>
+      <span class="accent">connect deeper</span>
+    </h1>
+    <p class="hero-sub">
+      Let's Sprechen is a boutique marketing agency that turns ideas into content ecosystems —
+      strategy, storytelling, and social media that actually works.
+    </p>
+    <div class="hero-actions">
+      <a href="#cases" class="btn-primary">See Our Work →</a>
+      <a href="#contact" class="btn-outline">Start a Project</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">7<span>+</span></div>
+        <div class="stat-label">Years of combined experience</div>
+      </div>
+      <div>
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Brands grown</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Specialists on your team</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Ideas per brief</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header center fade-up">
+    <span class="section-tag">What We Do</span>
+    <h2 class="section-title">Full-cycle marketing<br/>from strategy to results</h2>
+    <p class="section-sub">We cover every stage — from research and positioning to daily content and monthly analytics.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card fade-up">
+      <div class="service-icon icon-blue">🎯</div>
+      <div class="service-title">Strategy & Positioning</div>
+      <ul class="service-list">
+        <li>Market & competitor analysis</li>
+        <li>Target audience definition</li>
+        <li>Brand positioning</li>
+        <li>Personal brand development</li>
+        <li>Channel selection & growth strategy</li>
+        <li>Customer Journey mapping</li>
+        <li>Goal & KPI setting</li>
+      </ul>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon icon-orange">✍️</div>
+      <div class="service-title">Content Production</div>
+      <ul class="service-list">
+        <li>Content strategy & editorial planning</li>
+        <li>Copywriting & brand voice</li>
+        <li>Video script development</li>
+        <li>Photo & video editing</li>
+        <li>Brand identity & visual style</li>
+        <li>Cross-platform publishing</li>
+        <li>Community management</li>
+      </ul>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon icon-dark">📊</div>
+      <div class="service-title">Analytics & Growth</div>
+      <ul class="service-list">
+        <li>Monthly performance reports</li>
+        <li>Content audit</li>
+        <li>Channel optimization</li>
+        <li>Audience growth tracking</li>
+        <li>Competitor benchmarking</li>
+        <li>Ad campaign management</li>
+        <li>Data-driven content pivots</li>
+      </ul>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon icon-blue">🌐</div>
+      <div class="service-title">Brand Communication</div>
+      <ul class="service-list">
+        <li>Cross-platform storytelling</li>
+        <li>Brand narrative development</li>
+        <li>Event communication concepts</li>
+        <li>PR & press materials</li>
+        <li>Influencer collaboration</li>
+        <li>Campaign concepting</li>
+      </ul>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon icon-orange">🚀</div>
+      <div class="service-title">Social Media Management</div>
+      <ul class="service-list">
+        <li>Instagram & TikTok management</li>
+        <li>Reels & short-form video</li>
+        <li>Content calendar creation</li>
+        <li>Hashtag & SEO strategy</li>
+        <li>Story & highlight design</li>
+        <li>Engagement growth</li>
+      </ul>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon icon-dark">💎</div>
+      <div class="service-title">Brand Identity</div>
+      <ul class="service-list">
+        <li>Visual identity systems</li>
+        <li>Rebranding</li>
+        <li>Logo & typography direction</li>
+        <li>Color palette development</li>
+        <li>Brand guidelines</li>
+        <li>Product launch strategy</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="section-header fade-up">
+    <span class="section-tag">Portfolio</span>
+    <h2 class="section-title">Cases that moved the needle</h2>
+    <p class="section-sub">Real brands, real results — from hospitality to fashion and beauty.</p>
+  </div>
+
+  <div class="cases-grid">
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-sintra">
+        🍷
+        <span class="case-tag tag-blue">SMM</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2024 – 2025</div>
+        <div class="case-title">Sintra — Portuguese Cuisine Restaurant</div>
+        <p class="case-desc">
+          Developed full Instagram & TikTok content strategies from scratch. Built a monthly performance reporting system, promoted marketing events, and grew the restaurant's online community with authentic, food-first storytelling.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Instagram</span>
+          <span class="pill">TikTok</span>
+          <span class="pill">Content Strategy</span>
+          <span class="pill pill-o">Events</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-jamaica">
+        🍹
+        <span class="case-tag tag-orange">Strategy</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2023 – 2024</div>
+        <div class="case-title">Jamaica Cocktail Bar</div>
+        <p class="case-desc">
+          Designed Instagram content strategy with a strong visual identity, created photo and video content in-house, and built an analytics framework for performance tracking. Grew engagement through consistent brand storytelling.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Instagram</span>
+          <span class="pill">Photo/Video</span>
+          <span class="pill">Analytics</span>
+          <span class="pill pill-o">Brand Voice</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-viamina">
+        ✨
+        <span class="case-tag tag-purple">Branding</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2022 – 2025</div>
+        <div class="case-title">Viamina — Skincare Brand</div>
+        <p class="case-desc">
+          Visual and video content creation from day one. Led a full rebranding process and developed marketing campaigns including the Big Christmas Market activation. Built the brand's visual language across all touchpoints.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Rebranding</span>
+          <span class="pill">Visual Identity</span>
+          <span class="pill">Campaigns</span>
+          <span class="pill pill-o">Content</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-cornelia">
+        💍
+        <span class="case-tag tag-gold">Brand Launch</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2023 – 2024</div>
+        <div class="case-title">Corneliae — Jewellery Brand</div>
+        <p class="case-desc">
+          6-month zero-to-launch project: brand positioning, identity creation, visual direction, full marketing strategy, and product launch. Built the brand's story and communication system from concept to first collection drop.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Positioning</span>
+          <span class="pill">Identity</span>
+          <span class="pill">Launch Strategy</span>
+          <span class="pill pill-o">Visual Direction</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-darbo">
+        🫙
+        <span class="case-tag tag-orange">Storytelling</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2025</div>
+        <div class="case-title">Darbo — Austrian Heritage Food Brand</div>
+        <p class="case-desc">
+          Developed a cross-platform communication concept connecting product heritage, cultural identity, and consumer experience. The project combined brand narratives, audience engagement, and experiential elements to create a cohesive communication journey beyond traditional advertising.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Cross-platform</span>
+          <span class="pill">Brand Storytelling</span>
+          <span class="pill">Experience Design</span>
+          <span class="pill pill-o">Customer Journey</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-willow">
+        🌿
+        <span class="case-tag tag-blue">Content Strategy</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2025</div>
+        <div class="case-title">Willow Stories — Heritage Platform</div>
+        <p class="case-desc">
+          Content strategy and communication framework for a platform dedicated to preserving personal stories and family heritage. Developed a long-term content system supporting the brand's transition to direct user communication — audience segmentation, narrative development, content pillars, and channel architecture.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Brand Repositioning</span>
+          <span class="pill">Content Strategy</span>
+          <span class="pill">Narrative Design</span>
+          <span class="pill pill-o">Channel Architecture</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-turist">
+        🎵
+        <span class="case-tag tag-purple">Artist Brand</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2025</div>
+        <div class="case-title">TURIST — Music Artist Brand</div>
+        <p class="case-desc">
+          Brand and social media strategy for an independent music artist. Strengthened the artist's identity, built a cohesive narrative, and drove deeper audience engagement across platforms. Included audience insights, positioning, content direction, and long-term community-building strategy.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Artist Branding</span>
+          <span class="pill">Social Strategy</span>
+          <span class="pill">Audience Growth</span>
+          <span class="pill pill-o">Community</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-gp">
+        🚗
+        <span class="case-tag tag-blue">Visual Design</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2026</div>
+        <div class="case-title">GP Solutions DMCC — Mobility Tech</div>
+        <p class="case-desc">
+          Visual branding and content for a UAE-based SaaS company in urban transport management. Created branded social media visuals and designed the visual architecture of strategic presentations for a B2B tech audience.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Visual Identity</span>
+          <span class="pill">Social Media Visuals</span>
+          <span class="pill">B2B</span>
+          <span class="pill pill-o">Presentations</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-cover case-cover-gutarka">
+        📰
+        <span class="case-tag tag-purple">Media Project</span>
+      </div>
+      <div class="case-body">
+        <div class="case-year">2021 – 2024</div>
+        <div class="case-title">GUTARKA — Civic & Cultural Media</div>
+        <p class="case-desc">
+          Co-founded and led a civic media initiative for young Belarusian audiences. Shaped the mission, visual identity, and content formats from scratch. Managed a team, built editorial systems, and grew the project into a trusted voice for a generation.
+        </p>
+        <div class="case-tags">
+          <span class="pill">Media Strategy</span>
+          <span class="pill">Editorial</span>
+          <span class="pill">Visual Identity</span>
+          <span class="pill pill-o">Team Lead</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEAM TEASER -->
+<section id="team" style="background:var(--dark);">
+  <div class="section-header fade-up">
+    <span class="section-tag">The People Behind It</span>
+    <h2 class="section-title" style="color:#fff;">The language of<br/><span style="color:var(--orange);">good marketing</span><br/>is universal.</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.5);">We are three specialists who met at FH JOANNEUM and found a shared obsession — brands that actually communicate. Strategy, story, analytics: each of us brings a different superpower to every project.</p>
+    <a href="about.html" class="btn-primary" style="margin-top:2rem; display:inline-flex;">Meet the Team →</a>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem;">
+    <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:1rem; padding:1.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+      <div style="font-size:2rem;">✦</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; color:#fff; font-size:1rem;">Anahit Mkrtichyan</div>
+      <div style="font-size:0.8rem; color:var(--orange); font-weight:600;">Content Strategist</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:1rem; padding:1.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+      <div style="font-size:2rem;">✦</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; color:#fff; font-size:1rem;">Mariia Andikolovskaia</div>
+      <div style="font-size:0.8rem; color:var(--orange); font-weight:600;">Creative Strategist</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:1rem; padding:1.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+      <div style="font-size:2rem;">✦</div>
+      <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; color:#fff; font-size:1rem;">Katsiaryna Medvidz</div>
+      <div style="font-size:0.8rem; color:var(--orange); font-weight:600;">Performance Marketer</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header center fade-up">
+    <span class="section-tag">Why Us</span>
+    <h2 class="section-title">Strategy-first, results-obsessed</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <div class="why-icon">🎓</div>
+      <div class="why-title">Academic Rigour</div>
+      <p class="why-text">All three of us study Content Strategy at master's level — your brand gets the latest thinking, not just trends.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">🔬</div>
+      <div class="why-title">Data-Driven</div>
+      <p class="why-text">Every decision is backed by analytics, audience insights, and KPI tracking. We measure what matters.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">End-to-End</div>
+      <p class="why-text">From strategy and positioning to daily content and monthly reports — one team handles everything.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">🌍</div>
+      <div class="why-title">Multilingual</div>
+      <p class="why-text">We create content in English, Russian, German, and Belarusian — ready for international markets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-tag">Contact</span>
+  <h2 class="section-title" style="color:#fff; margin-top:0.75rem;">Ready to sprechen?</h2>
+  <p class="section-sub">Tell us about your brand and let's figure out how to make it grow.</p>
+
+  <div style="display:flex; justify-content:center;">
+    <div class="contact-card fade-up">
+      <a href="mailto:letssprechen@gmail.com" class="contact-email">letssprechen@gmail.com</a>
+      <div class="contact-divider"></div>
+      <a href="mailto:letssprechen@gmail.com" class="btn-primary">Send Us a Message →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#hero" class="footer-logo">Let's <span>Sprechen</span></a>
+  <span class="footer-copy">© 2026 Let's Sprechen. All rights reserved.</span>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
